@@ -311,15 +311,15 @@ void StyleGraph(TGraph* g, Color_t color)
 {
     g->SetLineColor(color);
     g->SetMarkerColor(color);
-    g->SetLineWidth(2);
+    g->SetLineWidth(1);
     g->SetMarkerStyle(20);
-    g->SetMarkerSize(1.0);
+    g->SetMarkerSize(0.5);
 
     g->GetXaxis()->SetLabelSize(def.labelSize);
     g->GetXaxis()->SetTitleSize(def.titleSize);
     g->GetYaxis()->SetLabelSize(def.labelSize);
     g->GetYaxis()->SetTitleSize(def.titleSize);
-    g->GetYaxis()->SetLabelOffset(def.labelYoffset);
+    // g->GetYaxis()->SetLabelOffset(def.labelYoffset);
 
     // gROOT->ForceStyle();
 }
