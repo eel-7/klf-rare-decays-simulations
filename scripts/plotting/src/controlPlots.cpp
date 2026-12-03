@@ -17,6 +17,7 @@
 #include "controlPlots.hpp"
 #include "Math/Vector4Dfwd.h"
 #include "Rtypes.h"
+#include "TGaxis.h"
 #include "calcMomentum.hpp"
 #include "defaultValues.hpp"
 #include "helperFunctions.hpp"
@@ -31,6 +32,7 @@
 #include "TH2D.h"
 #include "TGraph.h"
 #include "TGraphErrors.h"
+#include "TF1.h"
 
 #define DEBUG
 
@@ -447,6 +449,29 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
     g_openingAngle->SetTitle("Momentum vs opening angle;Opening angle, #delta [rad];Momentum, p [GeV/c]");
     StyleGraph(g_openingAngle, kBlue);
     g_openingAngle->Draw("AP");
+
+    TF1* f1 = new TF1("fitfunction", fitfunction, 1e-2, M_PI, 3);
+    TF1* f2 = new TF1("fitfunction2", fitfunction2, 1e-2, M_PI, 9);
+
+    f1->SetParameters(1, 10, 0);
+    f1->SetParNames("A", "B", "constant");
+    f2->SetParameters(2, 5, 0, 5, 7, 0, 0, 2, 5);
+    f2->SetParNames("#alpha", "#beta", "#gamma", "#xi", "#epsilon", "#rho", "#sigma", "#pi", "#omega");
+
+    g_openingAngle->Fit("fitfunction");
+
+    S->Print(outfile_);
+
+    S->Clear();
+
+    f1->Draw();
+
+    S->Print(outfile_);
+
+    S->Clear();
+
+    g_openingAngle->Draw("AP");
+    g_openingAngle->Fit("fitfunction2");
 
     S->Print(outfile_);
 

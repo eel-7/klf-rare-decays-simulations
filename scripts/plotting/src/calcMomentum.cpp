@@ -149,3 +149,19 @@ std::vector<TH2D*> openingAnglePlot( TChain* ch1, TChain* ch2 ) {
 
     return hists;
 }
+
+
+double fitfunction( double *x, double *par ) {
+    double result = par[0]/(std::sqrt(x[0]) + par[1]*x[0]) + par[2];
+    return result;
+}
+
+
+double fitfunction2( double *x, double *par ) {
+    double term1 = par[0]*x[0]/(par[1]*x[0]*x[0]+par[2]);
+    double term2 = par[3]*x[0]/(par[4]*x[0]*x[0]+par[5]);
+    double term3 = par[6]/(par[7]*x[0]*x[0]+par[8]);
+    double pk = term1 + std::sqrt(term2*term2 + term3);
+
+    return pk;
+}

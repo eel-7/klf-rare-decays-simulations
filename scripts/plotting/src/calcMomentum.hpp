@@ -15,3 +15,7 @@ double openingAngle( ROOT::Math::XYZVector vec1, ROOT::Math::XYZVector vec2 );
 double cosOpeningAngle( ROOT::Math::XYZVector vec1, ROOT::Math::XYZVector vec2 );
 
 std::vector<TH2D*> openingAnglePlot( TChain* ch1, TChain* ch2 );
+
+double fitfunction( double *x, double *par );
+
+double fitfunction2( double *x, double *par );
