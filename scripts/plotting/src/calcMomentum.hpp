@@ -12,4 +12,6 @@ double momentum( std::vector<double> mom1, std::vector<double> mom2 );
 
 double openingAngle( ROOT::Math::XYZVector vec1, ROOT::Math::XYZVector vec2 );
 
-TH2D* openingAnglePlot( TChain* ch1, TChain* ch2 );
+double cosOpeningAngle( ROOT::Math::XYZVector vec1, ROOT::Math::XYZVector vec2 );
+
+std::vector<TH2D*> openingAnglePlot( TChain* ch1, TChain* ch2 );

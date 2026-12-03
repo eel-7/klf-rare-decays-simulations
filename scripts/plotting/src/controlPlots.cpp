@@ -29,6 +29,8 @@
 #include "TStyle.h"
 #include "TTree.h"
 #include "TH2D.h"
+#include "TGraph.h"
+#include "TGraphErrors.h"
 
 #define DEBUG
 
@@ -403,13 +405,54 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     SetMyStyle2D(S);
 
-    TH2D *h_openingAngleMomentum = openingAnglePlot(tpl1, tpl2);
+    std::vector<TH2D*> hs_openingAngle = openingAnglePlot(tpl1, tpl2);
+    // momentum vs openign angle
+    TH2D* h_openingAngleMomentum = hs_openingAngle.at(0);
     StyleHistogram(h_openingAngleMomentum, kBlue);
     h_openingAngleMomentum->Draw("COLZ");
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_openingAngleEnergy");
+    S->Clear();
+
+    TH2D* h_cosOpeningAngleMomentum = hs_openingAngle.at(1);
+    StyleHistogram(h_cosOpeningAngleMomentum, kBlue);
+    h_cosOpeningAngleMomentum->Draw("COLZ");
+
+    S->Print(outfile_);
+
+    S->Clear();
+
+    // Fit gaussian to each slice in x
+    h_openingAngleMomentum->FitSlicesY();
+    TH1D* h_openingAngleMomentum_0 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_0"); // constant
+    TH1D* h_openingAngleMomentum_1 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_1"); // mean
+    TH1D* h_openingAngleMomentum_2 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_2"); // std dev
+    TH1D* h_openingAngleMomentum_chi2 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_chi2"); // chi2
+
+    int nBins = h_openingAngleMomentum_1->GetNbinsX();
+    double x[nBins];
+    double mean[nBins];
+    double stddev[nBins];
+    double binwidth_2[nBins];
+
+    for (int i=1; i<=nBins; ++i) {
+        x[i] = h_openingAngleMomentum_1->GetBinCenter(i);
+        binwidth_2[i] = h_openingAngleMomentum_1->GetXaxis()->GetBinWidth(i)/2;
+        mean[i] = h_openingAngleMomentum_1->GetBinContent(i);
+        stddev[i] = h_openingAngleMomentum_2->GetBinContent(i);
+    }
+
+    TGraphErrors* g_openingAngle = new TGraphErrors(nBins, x, mean, binwidth_2, stddev);
+    g_openingAngle->SetTitle("Momentum vs opening angle;Opening angle, #delta [rad];Momentum, p [GeV/c]");
+    StyleGraph(g_openingAngle, kBlue);
+    g_openingAngle->Draw("AP");
+
+    S->Print(outfile_);
+
+    gDirectory->Delete("h_openingAngleMomentum*");
+    gDirectory->Delete("h_cosOpeningAngleMomentum");
+    gDirectory->Delete("g_openingAngle");
 
 
     S->Print(outfile_close);

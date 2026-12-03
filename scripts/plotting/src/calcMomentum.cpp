@@ -36,9 +36,25 @@ double openingAngle(ROOT::Math::XYZVector vec1, ROOT::Math::XYZVector vec2) {
     return delta;
 }
 
+double cosOpeningAngle(ROOT::Math::XYZVector vec1, ROOT::Math::XYZVector vec2) {
+
+    // Eventually this should go into the parsing program so that there can be a branch in a TTree which is the opening angle
+
+    double mag1 = std::sqrt(vec1.Mag2());
+    double mag2 = std::sqrt(vec2.Mag2());
+
+    double dot = vec1.Dot(vec2);
+
+    double cosDelta = dot / (mag1*mag2);
+
+    return cosDelta;
+}
 
 
-TH2D* openingAnglePlot( TChain* ch1, TChain* ch2 ) {
+
+std::vector<TH2D*> openingAnglePlot( TChain* ch1, TChain* ch2 ) {
+
+    std::vector<TH2D*> hists;
 
     // ch1 is Ntuple1
     // ch2 is Ntuple2
@@ -72,8 +88,10 @@ TH2D* openingAnglePlot( TChain* ch1, TChain* ch2 ) {
     ch2->SetBranchAddress("DKparticle_trackID", &trackID);
     ch2->SetBranchAddress("DKparticle_parentID", &parentID);
 
-    // declare histogram
-    TH2D *hist = new TH2D("h_openingAngleEnergy", ";Opening angle, #delta, [rad];Momentum [GeV/c];Counts", 100, 0, M_PI, 100, 0, 10);
+    // declare histograms
+    // momentum vs opening angle
+    TH2D *hist_openingAngle = new TH2D("h_openingAngleMomentum", ";Opening angle, #delta, [rad];Momentum [GeV/c];Counts", 100, 0, M_PI, 100, 0, 10);
+    TH2D *hist_cosOpeningAngle = new TH2D("h_cosOpeningAngleMomentum", ";Opening angle, #cos#delta;Momentum [GeV/c];Counts", 100, -1, 1, 100, 0, 10);
 
     Long64_t nEvents = ch1->GetEntries();
     Long64_t nEvents2 = ch2->GetEntries();
@@ -115,8 +133,10 @@ TH2D* openingAnglePlot( TChain* ch1, TChain* ch2 ) {
         if (momenta.size() == 2) {
             double delta = openingAngle(momenta.at(0), momenta.at(1));
             double p = std::sqrt(kaonDK_momX*kaonDK_momX + kaonDK_momY*kaonDK_momY + kaonDK_momZ*kaonDK_momZ);
+            double cosDelta = cosOpeningAngle(momenta.at(0), momenta.at(1));
 
-            hist->Fill(delta, p);
+            hist_openingAngle->Fill(delta, p);
+            hist_cosOpeningAngle->Fill(cosDelta, p);
         }
         else {
             std::cout << "There are not 2 decay particles that are pi+ pi-. Not adding to histogram..." << std::endl;
@@ -124,5 +144,8 @@ TH2D* openingAnglePlot( TChain* ch1, TChain* ch2 ) {
         momenta.clear();
     }
 
-    return hist;
+    hists.push_back(hist_openingAngle);
+    hists.push_back(hist_cosOpeningAngle);
+
+    return hists;
 }
