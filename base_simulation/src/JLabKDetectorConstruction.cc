@@ -112,7 +112,8 @@ G4VSolid* apert = new G4Tubs("Aperture", 0., gdTube_outerRad,    // ← gdTube_o
   // Dipole = box with an extrusion 
   // Dipole's half length, thickness and extrusion half length
   // This should be modified to refprect the dimensions of the Hall D Pair Spectrometer magnet
-  G4double dipHalfEdgeL = 100.*cm;
+  // Pole length of 91.44cm so half length of 45.72
+  G4double dipHalfEdgeL = 45.72*cm;
   G4double dipThk = 50.*cm;
   G4double dipExtrHalfXY = 7.62*cm; // 6 inch total width (3 inch half-width) - Can make edit to be 1.5 inch for 3 inch total width
 
@@ -224,7 +225,8 @@ G4VSolid* apert = new G4Tubs("Aperture", 0., gdTube_outerRad,    // ← gdTube_o
   // Order: x, y, u, v (xy then uv orientations)
   G4double trkrPhi[4] = {0.*deg, -90.*deg, 45.*deg, -45.*deg};
   //G4double trkrPosZ[4] = {50.*cm, 60.*cm, 130.*cm, 140.*cm}; // OLD - too close to dipole
-  G4double trkrPosZ[4] = {375.*cm, 385.*cm, 395.*cm, 405.*cm}; // CORRECTED - proper positions
+  // G4double trkrPosZ[4] = {375.*cm, 385.*cm, 395.*cm, 405.*cm}; // CORRECTED - proper positions
+  G4double trkrPosZ[4] = {225.*cm, 235.*cm, 245.*cm, 255.*cm}; // CORRECTED - new positions due to increased shielding
 
   for (G4int i = 0; i < 4; i++)
   {
@@ -304,7 +306,8 @@ G4VSolid* apert = new G4Tubs("Aperture", 0., gdTube_outerRad,    // ← gdTube_o
   // Reduce number of layers
   G4double pizzaPhi[4] = {15.*deg, 0.*deg, 15.*deg, 0.*deg};
   //G4double pizzaPosZ[4] = {300.*cm, 325.*cm, 1100.*cm, 1200.*cm};
-  G4double pizzaPosZ[4] = {350.*cm, 365.*cm, 1100.*cm, 1200.*cm};
+  // G4double pizzaPosZ[4] = {350.*cm, 365.*cm, 1100.*cm, 1200.*cm}; // OLD POSITIONS
+  G4double pizzaPosZ[4] = {202.5*cm, 217.5*cm, 1100.*cm, 1200.*cm}; // NEW POSITIONS due to shielding
 
   
   //  for (G4int i = 0; i < 2; i++)
@@ -663,7 +666,8 @@ G4VSolid* apert = new G4Tubs("Aperture", 0., gdTube_outerRad,    // ← gdTube_o
   
 
   // Position of the FRI wall
-  G4double friPosZ[2] = {415.*cm, 425.*cm};  //replaces downstream pizzas from conceptual design - Position of FRI 
+  // G4double friPosZ[2] = {415.*cm, 425.*cm};  //replaces downstream pizzas from conceptual design - Position of FRI 
+  G4double friPosZ[2] = {262.5*cm, 267.5*cm};  // NEW POSITIONS due to more shielding
   //G4double friPosZ[2] = {90.*cm, 100.*cm};  //OLD - too close to dipole
   G4double friPhi[2] = {0.*deg, 90.*deg}; // Rotation of 2 detectors
 
@@ -760,7 +764,8 @@ G4VSolid* apert = new G4Tubs("Aperture", 0., gdTube_outerRad,    // ← gdTube_o
 
 
   
-  G4double tofPosZ = 700.*cm;  //replace downstream pizzas
+  // G4double tofPosZ = 700.*cm;  //replace downstream pizzas
+  G4double tofPosZ = 444.05*cm;  // NEW POSITIONS due to more shielding
 
   // Only place TOF wall if position > 0 (0 means disabled)
   if (tofPosZ > 0.*cm)
