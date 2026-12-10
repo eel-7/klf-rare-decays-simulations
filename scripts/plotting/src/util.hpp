@@ -7,6 +7,9 @@
 #include "Math/Vector4D.h"
 #include "Math/Vector4Dfwd.h"
 #include "Math/Vector3D.h"
+#include "TGraphErrors.h"
+#include "TH2D.h"
+#include "TH2.h"
 
 
 class Particle
@@ -26,3 +29,5 @@ class Particle
 
 ROOT::Math::PxPyPzMVector get4Momentum( std::vector<double> momentum, double mass );
 ROOT::Math::PxPyPzMVector get4Momentum( ROOT::Math::XYZVector momentum, double mass );
+
+TGraphErrors* extractResolution(TH2D* twoDHisto);
