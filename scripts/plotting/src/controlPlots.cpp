@@ -426,7 +426,8 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
     S->Clear();
 
     // Fit gaussian to each slice in x
-    h_openingAngleMomentum->FitSlicesY();
+    // h_openingAngleMomentum->FitSlicesY();
+    h_openingAngleMomentum->FitSlicesY(0, -1, 10);
     TH1D* h_openingAngleMomentum_0 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_0"); // constant
     TH1D* h_openingAngleMomentum_1 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_1"); // mean
     TH1D* h_openingAngleMomentum_2 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_2"); // std dev
@@ -452,11 +453,14 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     TF1* f1 = new TF1("fitfunction", fitfunction, 1e-2, M_PI, 3);
     TF1* f2 = new TF1("fitfunction2", fitfunction2, 1e-2, M_PI, 9);
+    TF1* f3 = new TF1("fitfunction3", fitfunction3, 1e-2, M_PI, 9);
 
     f1->SetParameters(1, 10, 0);
     f1->SetParNames("A", "B", "constant");
     f2->SetParameters(2, 5, 0, 5, 7, 0, 0, 2, 5);
     f2->SetParNames("#alpha", "#beta", "#gamma", "#xi", "#epsilon", "#rho", "#sigma", "#pi", "#omega");
+    f3->SetParameters(2, 5, 0, 5, 7, 0, 0, 2, 5);
+    f3->SetParNames("#alpha", "#beta", "#gamma", "#xi", "#epsilon", "#rho", "#sigma", "#zeta", "#omega");
 
     g_openingAngle->Fit("fitfunction");
 
@@ -472,6 +476,13 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     g_openingAngle->Draw("AP");
     g_openingAngle->Fit("fitfunction2");
+
+    S->Print(outfile_);
+
+    S->Clear();
+
+    g_openingAngle->Draw("AP");
+    g_openingAngle->Fit("fitfunction3");
 
     S->Print(outfile_);
 

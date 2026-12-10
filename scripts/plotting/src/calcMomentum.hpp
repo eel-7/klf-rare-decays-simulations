@@ -19,3 +19,5 @@ std::vector<TH2D*> openingAnglePlot( TChain* ch1, TChain* ch2 );
 double fitfunction( double *x, double *par );
 
 double fitfunction2( double *x, double *par );
+
+double fitfunction3( double *x, double *par );

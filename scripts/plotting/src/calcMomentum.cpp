@@ -165,3 +165,19 @@ double fitfunction2( double *x, double *par ) {
 
     return pk;
 }
+
+double fitfunction3( double *x, double *par ) {
+    double costheta = std::cos(x[0]/2);
+    double term1 = 0;
+    if ((par[1]*costheta*costheta+par[2])!=0) term1 = par[0]*costheta/(par[1]*costheta*costheta+par[2]);
+    // double term1 = par[0]*costheta/(par[1]*costheta*costheta+par[2]);
+    double term2 = 0;
+    if ((par[4]*costheta*costheta+par[5])!=0) term2 = par[3]*costheta/(par[4]*costheta*costheta+par[5]);
+    // double term2 = par[3]*costheta/(par[4]*costheta*costheta+par[5]);
+    double term3 = 0;
+    if ((par[7]*costheta*costheta+par[8])!=0) term3 = par[6]/(par[7]*costheta*costheta+par[8]);
+    // double term3 = par[6]/(par[7]*costheta*costheta+par[8]);
+    double pk = term1 + std::sqrt(term2*term2 + term3);
+
+    return pk;
+}
