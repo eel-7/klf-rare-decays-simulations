@@ -63,7 +63,7 @@ void JLabKRunAction::BeginOfRunAction(const G4Run*)
   G4AnalysisManager* mgr = G4AnalysisManager::Instance();
 
   // Open an output file
-  G4String fileName = "T1-375_T2-385_T3-395_T4-405_P1-350_P2-365_F1-415_F2-425_E1-700_KS-210.root";  
+  G4String fileName = "T1-225_T2-235_T3-245_T4-255_P1-202_P2-217_F1-262_F2-267_E1-444_KS-110.root";  
   mgr->OpenFile(fileName);
 }
 
