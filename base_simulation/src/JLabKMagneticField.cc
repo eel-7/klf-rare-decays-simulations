@@ -25,16 +25,24 @@ JLabKMagneticField::JLabKMagneticField()
     G4double dipoleB_posZ = dipole_phys->GetObjectTranslation().z();
 
     // Dimensions of the dipole magnetic field along the x-, y- and z-axes
-    G4double dipoleB_lengthXZ = 6.*cm;
-    G4double dipoleB_lengthY = 100.*cm;
+    // G4double dipoleB_lengthXZ = 6.*cm;
+    // G4double dipoleB_lengthY = 100.*cm;
+    G4double dipoleB_lengthXY = 6.*cm;
+    G4double dipoleB_lengthZ = 100.*cm;
 
     // Limits of the dipole magnetic field along the x-, y- and z-axes
-    dipoleB_minX = -dipoleB_lengthXZ / 2.;
-    dipoleB_maxX = dipoleB_lengthXZ / 2.;
-    dipoleB_minY = -dipoleB_lengthY / 2.;
-    dipoleB_maxY = dipoleB_lengthY / 2.;
-    dipoleB_minZ = dipoleB_posZ - dipoleB_lengthXZ / 2.;
-    dipoleB_maxZ = dipoleB_posZ + dipoleB_lengthXZ / 2.;
+    // dipoleB_minX = -dipoleB_lengthXZ / 2.;
+    // dipoleB_maxX = dipoleB_lengthXZ / 2.;
+    // dipoleB_minY = -dipoleB_lengthY / 2.;
+    // dipoleB_maxY = dipoleB_lengthY / 2.;
+    // dipoleB_minZ = dipoleB_posZ - dipoleB_lengthXZ / 2.;
+    // dipoleB_maxZ = dipoleB_posZ + dipoleB_lengthXZ / 2.;
+    dipoleB_minX = -dipoleB_lengthXY / 2.;
+    dipoleB_maxX = dipoleB_lengthXY / 2.;
+    dipoleB_minY = -dipoleB_lengthXY / 2.;
+    dipoleB_maxY = dipoleB_lengthXY / 2.;
+    dipoleB_minZ = dipoleB_posZ - dipoleB_lengthZ / 2.;
+    dipoleB_maxZ = dipoleB_posZ + dipoleB_lengthZ / 2.;
   }
 
   else 
