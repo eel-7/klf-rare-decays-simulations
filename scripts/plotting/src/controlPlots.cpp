@@ -65,7 +65,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_xmom");
+    gDirectory->Delete("h_xmom;*");
 
     S->Clear();
 
@@ -77,7 +77,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_ymom");
+    gDirectory->Delete("h_ymom;*");
 
     S->Clear();
 
@@ -89,7 +89,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_zmom");
+    gDirectory->Delete("h_zmom;*");
 
     S->Clear();
 
@@ -101,7 +101,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_xpos");
+    gDirectory->Delete("h_xpos;*");
 
     S->Clear();
 
@@ -113,7 +113,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_ypos");
+    gDirectory->Delete("h_ypos;*");
 
     S->Clear();
 
@@ -125,7 +125,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_zpos");
+    gDirectory->Delete("h_zpos;*");
 
     S->Clear();
 
@@ -137,7 +137,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_dktime");
+    gDirectory->Delete("h_dktime;*");
 
     S->Clear();
 
@@ -149,7 +149,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_zmom_time");
+    gDirectory->Delete("h_zmom_time;*");
 
     S->Clear();
 
@@ -164,7 +164,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_dkmomx");
+    gDirectory->Delete("h_dkmomx;*");
 
     S->Clear();
 
@@ -175,7 +175,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_dkmomy");
+    gDirectory->Delete("h_dkmomy;*");
 
     S->Clear();
 
@@ -186,7 +186,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_dkmomz");
+    gDirectory->Delete("h_dkmomz;*");
 
     S->Clear();
 
@@ -199,7 +199,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_dkmomxy");
+    gDirectory->Delete("h_dkmomxy;*");
 
     S->Clear();
 
@@ -210,7 +210,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_dkmomxz");
+    gDirectory->Delete("h_dkmomxz;*");
 
     S->Clear();
 
@@ -221,7 +221,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_dkmomyz");
+    gDirectory->Delete("h_dkmomyz;*");
 
     S->Clear();
 
@@ -232,7 +232,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_dkmomztheta");
+    gDirectory->Delete("h_dkmomztheta;*");
 
     S->Clear();
 
@@ -248,7 +248,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_edep");
+    gDirectory->Delete("h_edep;*");
 
     gPad->SetLogy(0);
 
@@ -261,7 +261,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_hitx");
+    gDirectory->Delete("h_hitx;*");
 
     S->Clear();
 
@@ -272,7 +272,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_hity");
+    gDirectory->Delete("h_hity;*");
 
     S->Clear();
 
@@ -283,7 +283,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_hitz");
+    gDirectory->Delete("h_hitz;*");
 
     S->Clear();
 
@@ -294,7 +294,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_hitt");
+    gDirectory->Delete("h_hitt;*");
 
     S->Clear();
 
@@ -307,7 +307,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_hitxy_trackers");
+    gDirectory->Delete("h_hitxy_trackers;*");
 
     S->Clear();
 
@@ -336,7 +336,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_hitz*");
+    gDirectory->Delete("h_hitz*;*");
 
     S->Clear();
 
@@ -348,7 +348,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_hitxy_pizzas");
+    gDirectory->Delete("h_hitxy_pizzas;*");
 
     S->Clear();
 
@@ -367,7 +367,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_hitz*");
+    gDirectory->Delete("h_hitz*;*");
 
     S->Clear();
 
@@ -379,7 +379,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_hitxy_FRIs");
+    gDirectory->Delete("h_hitxy_FRIs;*");
 
     S->Clear();
 
@@ -398,7 +398,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_hitz*");
+    gDirectory->Delete("h_hitz*;*");
 
     S->Clear();
 
@@ -425,6 +425,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Clear();
 
+
     // Fit gaussian to each slice in x
     // h_openingAngleMomentum->FitSlicesY();
     h_openingAngleMomentum->FitSlicesY(0, -1, 10);
@@ -445,6 +446,7 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
         mean[i] = h_openingAngleMomentum_1->GetBinContent(i);
         stddev[i] = h_openingAngleMomentum_2->GetBinContent(i);
     }
+
 
     TGraphErrors* g_openingAngle = new TGraphErrors(nBins, x, mean, binwidth_2, stddev);
     g_openingAngle->SetTitle("Momentum vs opening angle;Opening angle, #delta [rad];Momentum, p [GeV/c]");
@@ -472,12 +474,16 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
+    gDirectory->Delete("fitfunction;*");
+
     S->Clear();
 
     g_openingAngle->Draw("AP");
     g_openingAngle->Fit("fitfunction2");
 
     S->Print(outfile_);
+
+    gDirectory->Delete("fitfunction2;*");
 
     S->Clear();
 
@@ -486,9 +492,30 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
 
     S->Print(outfile_);
 
-    gDirectory->Delete("h_openingAngleMomentum*");
-    gDirectory->Delete("h_cosOpeningAngleMomentum");
+    S->Clear();
+
     gDirectory->Delete("g_openingAngle");
+
+    TGraphErrors* g_openingAngle2 = extractResolution(h_openingAngleMomentum);
+    g_openingAngle2->SetTitle("Momentum vs opening angle (using RMS);Opening angle, #delta [rad];Momentum, p [GeV/c]");
+    StyleGraph(g_openingAngle2, kBlue);
+    g_openingAngle2->Draw("AP");
+
+    S->Print(outfile_);
+
+    S->Clear();
+
+    g_openingAngle2->Draw("AP");
+    g_openingAngle2->Fit("fitfunction3");
+
+    S->Print(outfile_);
+
+    S->Clear();
+
+    gDirectory->Delete("h_cosOpeningAngleMomentum;*");
+    gDirectory->Delete("h_openingAngleMomentum_*;*");
+    gDirectory->Delete("h_openingAngleMomentum*");
+    gDirectory->Delete("g_openingAngle2");
 
 
     S->Print(outfile_close);
