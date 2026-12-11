@@ -92,7 +92,8 @@ TGraphErrors* extractResolution(TH2D* twoDHisto) {
 #ifdef DEBUG
     std::cout << "[DEBUG] In routine extractResolution" << std::endl;
 #endif
-    int num_bins  = twoDHisto->GetNbinsX();
+    // int num_bins  = twoDHisto->GetNbinsX();
+    int num_bins  = twoDHisto->GetXaxis()->GetNbins();
 #ifdef DEBUG
     std::cout << "[DEBUG] num_bins = " << num_bins << std::endl;
 #endif

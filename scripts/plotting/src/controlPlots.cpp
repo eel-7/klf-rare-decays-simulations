@@ -426,13 +426,27 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
     S->Clear();
 
 
+#ifdef DEBUG
+    int nBins_h2 = h_openingAngleMomentum->GetNbinsX();
+    std::cout << "[DEBUG] nBins_h2 = " << nBins_h2 << std::endl;
+#endif
+
     // Fit gaussian to each slice in x
     // h_openingAngleMomentum->FitSlicesY();
     h_openingAngleMomentum->FitSlicesY(0, -1, 10);
+#ifdef DEBUG
+    int nBins_h3 = h_openingAngleMomentum->GetNbinsX();
+    std::cout << "[DEBUG] nBins_h3 = " << nBins_h3 << std::endl;
+#endif
     TH1D* h_openingAngleMomentum_0 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_0"); // constant
     TH1D* h_openingAngleMomentum_1 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_1"); // mean
     TH1D* h_openingAngleMomentum_2 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_2"); // std dev
     TH1D* h_openingAngleMomentum_chi2 = (TH1D*)gDirectory->Get("h_openingAngleMomentum_chi2"); // chi2
+
+#ifdef DEBUG
+    int nBins_h8 = h_openingAngleMomentum->GetNbinsX();
+    std::cout << "[DEBUG] nBins_h8 = " << nBins_h8 << std::endl;
+#endif
 
     int nBins = h_openingAngleMomentum_1->GetNbinsX();
     double x[nBins];
@@ -440,13 +454,23 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
     double stddev[nBins];
     double binwidth_2[nBins];
 
+#ifdef DEBUG
+    int nBins_h9 = h_openingAngleMomentum->GetNbinsX();
+    std::cout << "[DEBUG] nBins_h9 = " << nBins_h9 << std::endl;
+#endif
+
     for (int i=1; i<=nBins; ++i) {
-        x[i] = h_openingAngleMomentum_1->GetBinCenter(i);
-        binwidth_2[i] = h_openingAngleMomentum_1->GetXaxis()->GetBinWidth(i)/2;
-        mean[i] = h_openingAngleMomentum_1->GetBinContent(i);
-        stddev[i] = h_openingAngleMomentum_2->GetBinContent(i);
+        x[i-1] = h_openingAngleMomentum_1->GetBinCenter(i);
+        binwidth_2[i-1] = h_openingAngleMomentum_1->GetXaxis()->GetBinWidth(i)/2;
+        mean[i-1] = h_openingAngleMomentum_1->GetBinContent(i);
+        stddev[i-1] = h_openingAngleMomentum_2->GetBinContent(i);
     }
 
+
+#ifdef DEBUG
+    int nBins_h7 = h_openingAngleMomentum->GetNbinsX();
+    std::cout << "[DEBUG] nBins_h7 = " << nBins_h7 << std::endl;
+#endif
 
     TGraphErrors* g_openingAngle = new TGraphErrors(nBins, x, mean, binwidth_2, stddev);
     g_openingAngle->SetTitle("Momentum vs opening angle;Opening angle, #delta [rad];Momentum, p [GeV/c]");
@@ -464,7 +488,17 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
     f3->SetParameters(2, 5, 0, 5, 7, 0, 0, 2, 5);
     f3->SetParNames("#alpha", "#beta", "#gamma", "#xi", "#epsilon", "#rho", "#sigma", "#zeta", "#omega");
 
+#ifdef DEBUG
+    int nBins_h6 = h_openingAngleMomentum->GetNbinsX();
+    std::cout << "[DEBUG] nBins_h6 = " << nBins_h6 << std::endl;
+#endif
+
     g_openingAngle->Fit("fitfunction");
+
+#ifdef DEBUG
+    int nBins_h5 = h_openingAngleMomentum->GetNbinsX();
+    std::cout << "[DEBUG] nBins_h5 = " << nBins_h5 << std::endl;
+#endif
 
     S->Print(outfile_);
 
@@ -475,6 +509,11 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
     S->Print(outfile_);
 
     gDirectory->Delete("fitfunction;*");
+
+#ifdef DEBUG
+    int nBins_h4 = h_openingAngleMomentum->GetNbinsX();
+    std::cout << "[DEBUG] nBins_h4 = " << nBins_h4 << std::endl;
+#endif
 
     S->Clear();
 
@@ -495,6 +534,11 @@ void makePlots(std::string outDir, std::string outputFile, TChain *tpl1, TChain 
     S->Clear();
 
     gDirectory->Delete("g_openingAngle");
+
+#ifdef DEBUG
+    int nBins_h = h_openingAngleMomentum->GetNbinsX();
+    std::cout << "[DEBUG] nBins_h = " << nBins_h << std::endl;
+#endif
 
     TGraphErrors* g_openingAngle2 = extractResolution(h_openingAngleMomentum);
     g_openingAngle2->SetTitle("Momentum vs opening angle (using RMS);Opening angle, #delta [rad];Momentum, p [GeV/c]");
